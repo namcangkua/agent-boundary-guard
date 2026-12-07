@@ -5,8 +5,14 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # Minor and patch updates of development tools arrive together. A major update
+      # (for example a new ESLint, TypeScript or Vitest) arrives as its own pull request,
+      # so one breaking release cannot block the routine updates.
       development-dependencies:
         dependency-type: development
+        update-types:
+          - minor
+          - patch
   - package-ecosystem: github-actions
     directory: /
     schedule:
